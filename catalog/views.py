@@ -32,13 +32,18 @@ def catalog(request):
 def category(request, slug):
     cat = get_object_or_404(Category, slug=slug)
     sort = request.GET.get("sort", "")
+    use = request.GET.get("use", "")
     products = _products().filter(category=cat)
+    if use == "fry":
+        products = products.filter(suitable_for_frying=True)
+    elif use == "salad":
+        products = products.filter(taste_score__gte=4)
     if sort == "price":
         products = products.order_by("min_price")
     elif sort == "-price":
         products = products.order_by("-min_price")
     return render(request, "shop/category.html", {
-        "category": cat, "products": products, "sort": sort, "categories": Category.objects.all()})
+        "category": cat, "products": products, "sort": sort, "use": use, "categories": Category.objects.all()})
 
 
 def product(request, category_slug, slug):

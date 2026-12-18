@@ -4,8 +4,10 @@
     <div class="pic">{% include "shop/_bottle.html" %}</div>
     <div class="body">
       <h3>{{ p.name }}{% if p.subtitle %}<small>{{ p.subtitle }}</small>{% endif %}</h3>
-      <div class="price">{% if p.min_price %}от {{ p.min_price|intcomma }} ₽{% else %}нет в наличии{% endif %}</div>
-      <div class="sizes">{% for v in p.variants.all|slice:":5" %}<i>{{ v.label }}</i>{% endfor %}</div>
+      <div class="rows">
+        {% for v in p.variants.all|slice:":3" %}<div class="row"><span>{{ v.label }}</span><b>{{ v.price|intcomma }} ₽</b><i>+</i></div>{% empty %}<div class="row"><span>нет в наличии</span></div>{% endfor %}
+      </div>
+      {% if p.variants.all|length > 3 %}<small class="more">ещё {{ p.variants.all|length|add:"-3" }} объёма</small>{% endif %}
     </div>
   </a>
 </article>

@@ -19,9 +19,22 @@
     <div><b>Своё производство</b>Краснодар</div>
   </div>
 </section>
+<h2>Как мы делаем</h2>
+<div class="steps">
+  <div><span>1</span><b>Отбор сырья</b>семена и орехи, происхождение указано на карточке</div>
+  <div><span>2</span><b>Холодный отжим</b>без нагрева, под заказ</div>
+  <div><span>3</span><b>Розлив в стекло</b>тёмная тара защищает масло от света</div>
+  <div><span>4</span><b>Дата отжима</b>указана на каждой бутылке</div>
+</div>
+<p class="note">Описание процесса предварительное, уточняется у производителя. Здесь будут фото и видео производства.</p>
 <h2>Масла</h2>
+<div class="chips"><li style="list-style:none"><a href="{% url 'category' 'masla' %}?use=fry">Для жарки</a></li><li style="list-style:none"><a href="{% url 'category' 'masla' %}?use=salad">Для салатов</a></li></div>
 <div class="grid">{% for p in products %}{% include "shop/_card.html" %}{% endfor %}</div>
 <p style="text-align:center"><a class="btn" href="{% url 'category' 'masla' %}">Все масла</a></p>
 <h2>Наборы</h2>
 <div class="grid">{% for b in bundles %}{% include "shop/_bundle_card.html" %}{% endfor %}</div>
+<h2>Отзывы покупателей</h2>
+<div class="reviews-ph">Здесь будут реальные отзывы с Яндекс Карт и 2ГИС: рейтинг, текст и ссылка на источник. Отзывы мы не придумываем.</div>
+<h2>Магазин в Краснодаре</h2>
+<div class="shop-ph"><b>Центр Краснодара</b><br>Адрес и часы работы: [указать]<br>Самовывоз бесплатно. Масла можно выбрать на месте.</div>
 {% endblock %}
