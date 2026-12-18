@@ -1,17 +1,27 @@
 {% extends "shop/base.html" %}
-{% block hero %}
-<section class="hero"><div class="wrap">
-  <h1>Сыродавленные масла холодного отжима</h1>
-  <p>Собственное производство, отжим под заказ. Доставка по России, самовывоз в Краснодаре.</p>
-  <a class="btn" href="{% url 'category' 'masla' %}">Выбрать масло</a><a class="btn ghost" href="{% url 'bundles' %}">Наборы со скидкой</a>
-  <ul><li>Холодный отжим</li><li>Свежесть под заказ</li><li>Стеклянная тара</li><li>Доставка СДЭК по России</li></ul>
-</div></section>
-{% endblock %}
+{% load humanize %}
 {% block content %}
-<h2>Категории</h2>
-<div class="tiles">{% for c in categories %}<a class="tile" href="{% url 'category' c.slug %}">{{ c.name }}</a>{% endfor %}<a class="tile" href="{% url 'bundles' %}">Наборы</a></div>
+<section class="hub">
+  <div class="hub-head">
+    <svg viewBox="0 0 32 32" class="hub-drop"><path d="M16 2C10 11 6 16 6 21a10 10 0 0 0 20 0c0-5-4-10-10-19z" fill="#e0a526"/><path d="M16 12c-3 5-4 8-4 10a4 4 0 0 0 8 0c0-2-1-5-4-10z" fill="#1f4d2b"/></svg>
+    <h1>Концентрат природы</h1>
+    <p>Сыродавленные масла холодного отжима. Отжим под заказ, доставка по России, самовывоз в Краснодаре.</p>
+  </div>
+  <a class="promo" href="{% url 'bundles' %}">Наборы со скидкой до 20% <b>→</b></a>
+  <div class="links">
+    {% for c in categories %}<a class="link" href="{% url 'category' c.slug %}"><span>{{ c.name }}</span><em>{{ c.products.count }} поз.</em></a>{% endfor %}
+    <a class="link alt" href="{% url 'bundles' %}"><span>Наборы</span><em>10 наборов</em></a>
+    <a class="link alt" href="{% url 'compare' %}"><span>Сравнить масла</span><em>до 4 шт.</em></a>
+  </div>
+  <div class="trust">
+    <div><b>Холодный отжим</b>без нагрева</div>
+    <div><b>Под заказ</b>дата отжима на бутылке</div>
+    <div><b>Своё производство</b>Краснодар</div>
+  </div>
+</section>
 <h2>Масла</h2>
 <div class="grid">{% for p in products %}{% include "shop/_card.html" %}{% endfor %}</div>
-<h2>Наборы со скидкой</h2>
+<p style="text-align:center"><a class="btn" href="{% url 'category' 'masla' %}">Все масла</a></p>
+<h2>Наборы</h2>
 <div class="grid">{% for b in bundles %}{% include "shop/_bundle_card.html" %}{% endfor %}</div>
 {% endblock %}

@@ -50,3 +50,21 @@ td,th{padding:11px 14px;border-bottom:1px solid #ece8da;text-align:left}
 .lead{font-size:18px;color:var(--muted);max-width:720px}
 footer{background:var(--g);color:#cfe3c4;margin-top:64px;padding:34px 0;font-size:14px}
 @media(max-width:760px){.pd{grid-template-columns:1fr}.top .wrap{flex-wrap:wrap;height:auto;padding:10px 20px}.hero h1{font-size:32px}.search input{width:130px}}
+/* стиль «таплинк»: узкая колонка, крупные кнопки */
+.hub{max-width:560px;margin:0 auto;padding-top:30px;text-align:center}
+.hub-drop{width:56px;height:56px}
+.hub h1{font-size:32px;margin:6px 0}.hub p{color:var(--muted);margin:0 0 18px}
+.promo{display:block;background:var(--accent);color:#1d1d1d;border-radius:16px;padding:14px;font-weight:700;text-decoration:none;margin-bottom:12px}
+.links{display:flex;flex-direction:column;gap:10px}
+.link{display:flex;justify-content:space-between;align-items:center;background:var(--g);color:#fff;border-radius:16px;padding:17px 22px;text-decoration:none;font-size:18px;font-weight:600;transition:transform .12s}
+.link:hover{transform:scale(1.015);background:var(--g2)}
+.link em{font-style:normal;font-weight:400;font-size:14px;opacity:.75}
+.link.alt{background:var(--card);color:var(--g);border:2px solid var(--g)}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 4px;font-size:13px;color:var(--muted)}
+.trust b{display:block;color:var(--g);font-size:14px}
+@media(max-width:600px){
+ .top nav{display:none}.search input{width:120px}
+ .grid{grid-template-columns:1fr;gap:10px}
+ .card a{flex-direction:row}.pic{height:auto;width:104px;flex:none}.pic svg{height:92px}
+ .body{padding:12px}.pd .pic{width:auto}
+}
