@@ -1,0 +1,6 @@
+{% extends "shop/base.html" %}
+{% block title %}Наборы сыродавленных масел — Концентрат природы{% endblock %}
+{% block content %}
+<h1>Наборы</h1>
+<div class="grid">{% for b in bundles %}{% include "shop/_bundle_card.html" %}{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "shop/base.html" %}
+{% load humanize %}
+{% block title %}Сравнение масел{% endblock %}
+{% block content %}
+<h1>Сравнение</h1>
+{% if rows %}
+<table class="compare">
+  <tr><th></th>{% for p, v in rows %}<th><a href="{% url 'product' p.category.slug p.slug %}">{{ p.name }} {{ p.subtitle }}</a></th>{% endfor %}</tr>
+  <tr><th>Цена</th>{% for p, v in rows %}<td>{% if v %}{{ v.label }}: {{ v.price|intcomma }} ₽{% endif %}</td>{% endfor %}</tr>
+  <tr><th>За 100 {{ rows.0.0.get_unit_display }}</th>{% for p, v in rows %}<td>{% if v %}{{ v.price_per_100 }} ₽{% endif %}</td>{% endfor %}</tr>
+  <tr><th>Вкус (1–5)</th>{% for p, v in rows %}<td>{{ p.taste_score|default:"—" }}</td>{% endfor %}</tr>
+  <tr><th>Для обжарки</th>{% for p, v in rows %}<td>{% if p.suitable_for_frying %}да{% else %}нет{% endif %}</td>{% endfor %}</tr>
+  <tr><th>Происхождение</th>{% for p, v in rows %}<td>{{ p.origin|default:"—" }}</td>{% endfor %}</tr>
+  <tr><th></th>{% for p, v in rows %}<td><form method="post" action="{% url 'compare_toggle' p.pk %}">{% csrf_token %}<button>Убрать</button></form></td>{% endfor %}</tr>
+</table>
+{% else %}<p>Добавьте товары кнопкой «Сравнить» в карточке (до {{ max }} штук).</p>{% endif %}
+{% endblock %}

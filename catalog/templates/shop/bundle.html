@@ -1,0 +1,8 @@
+{% extends "shop/base.html" %}
+{% load humanize %}
+{% block title %}Набор «{{ bundle.name }}» — {{ bundle.price|intcomma }} ₽{% endblock %}
+{% block content %}
+<h1>Набор «{{ bundle.name }}»</h1>
+<p class="price">{{ bundle.price|intcomma }} ₽ {% if bundle.old_price %}<s>{{ bundle.old_price|intcomma }} ₽</s> <span class="badge">−{{ bundle.discount_percent }}%</span>{% endif %}</p>
+<h2>Состав</h2><p>{{ bundle.composition }}</p>
+{% endblock %}

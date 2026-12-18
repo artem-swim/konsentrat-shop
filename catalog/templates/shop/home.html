@@ -1,0 +1,11 @@
+{% extends "shop/base.html" %}
+{% block content %}
+<h1>Сыродавленные масла холодного отжима</h1>
+<p class="lead">Собственное производство, отжим под заказ. Доставка по России через СДЭК, самовывоз в Краснодаре.</p>
+<h2>Категории</h2>
+<ul class="chips">{% for c in categories %}<li><a href="{% url 'category' c.slug %}">{{ c.name }}</a></li>{% endfor %}</ul>
+<h2>Популярные масла</h2>
+<div class="grid">{% for p in products %}{% include "shop/_card.html" %}{% endfor %}</div>
+<h2>Наборы</h2>
+<div class="grid">{% for b in bundles %}{% include "shop/_bundle_card.html" %}{% endfor %}</div>
+{% endblock %}

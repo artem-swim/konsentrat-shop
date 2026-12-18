@@ -1,0 +1,7 @@
+{% extends "shop/base.html" %}
+{% block title %}Каталог — Концентрат природы{% endblock %}
+{% block content %}
+<h1>Каталог</h1>
+<ul class="chips">{% for c in categories %}<li><a href="{% url 'category' c.slug %}">{{ c.name }}</a></li>{% endfor %}
+<li><a href="{% url 'bundles' %}">Наборы</a></li></ul>
+{% endblock %}

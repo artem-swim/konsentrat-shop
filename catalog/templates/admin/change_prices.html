@@ -1,0 +1,11 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p>Будет изменено вариаций: <b>{{ count }}</b></p>
+<form method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <input type="hidden" name="action" value="{{ action }}">
+  <input type="hidden" name="apply" value="1">
+  <input type="submit" value="Применить" class="default">
+  <a href="../" class="button">Отмена</a>
+</form>
+{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "shop/base.html" %}
+{% block title %}Поиск: {{ q }}{% endblock %}
+{% block content %}
+<h1>Поиск{% if q %}: «{{ q }}»{% endif %}</h1>
+<div class="grid">{% for p in results %}{% include "shop/_card.html" %}{% empty %}<p>Ничего не найдено.</p>{% endfor %}</div>
+{% endblock %}

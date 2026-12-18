@@ -1,0 +1,24 @@
+{% load humanize %}<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Концентрат природы — сыродавленные масла{% endblock %}</title>
+<meta name="description" content="{% block description %}Сыродавленные масла холодного отжима, гхи, каши, клетчатка и семена. Собственное производство, доставка по России.{% endblock %}">
+<link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{% block canonical %}{{ request.path }}{% endblock %}">
+{% load static %}<link rel="stylesheet" href="{% static 'shop/style.css' %}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="{% url 'home' %}">Концентрат <b>природы</b></a>
+  <nav>
+    <a href="{% url 'catalog' %}">Каталог</a>
+    <a href="{% url 'bundles' %}">Наборы</a>
+    <a href="{% url 'compare' %}">Сравнение{% if request.session.compare %} ({{ request.session.compare|length }}){% endif %}</a>
+  </nav>
+  <form action="{% url 'search' %}" class="search"><input name="q" placeholder="Поиск по каталогу" value="{{ q|default:'' }}"><button>Найти</button></form>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer>© Концентрат природы · Краснодар</footer>
+</body></html>

@@ -1,0 +1,9 @@
+{% extends "shop/base.html" %}
+{% block title %}{{ category.seo_title|default:category.name }} — купить в Краснодаре и с доставкой по России{% endblock %}
+{% block description %}{{ category.seo_description|default:category.name }}{% endblock %}
+{% block content %}
+<h1>{{ category.h1|default:category.name }}</h1>
+{% if category.intro %}<p class="lead">{{ category.intro }}</p>{% endif %}
+<p class="sort">Сортировка: <a href="?">по умолчанию</a> · <a href="?sort=price">дешевле</a> · <a href="?sort=-price">дороже</a></p>
+<div class="grid">{% for p in products %}{% include "shop/_card.html" %}{% empty %}<p>Пока нет товаров.</p>{% endfor %}</div>
+{% endblock %}

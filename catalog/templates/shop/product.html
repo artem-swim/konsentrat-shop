@@ -1,0 +1,33 @@
+{% extends "shop/base.html" %}
+{% load humanize %}
+{% block title %}{{ product.seo_title|default:product.name }}{% if product.subtitle %} {{ product.subtitle }}{% endif %} — купить, цена от {{ product.min_price|intcomma }} ₽{% endblock %}
+{% block description %}{{ product.seo_description|default:product.description|default:product.name }}{% endblock %}
+{% block head %}
+<script type="application/ld+json">{{ jsonld|safe }}</script>
+{% endblock %}
+{% block content %}
+<nav class="crumbs"><a href="{% url 'catalog' %}">Каталог</a> / <a href="{% url 'category' product.category.slug %}">{{ product.category.name }}</a></nav>
+<h1>{{ product.h1|default:product.name }}{% if product.subtitle %} <small>{{ product.subtitle }}</small>{% endif %}</h1>
+<table class="variants">
+  <tr><th>Объём</th><th>Цена</th><th>За 100 {{ product.get_unit_display }}</th><th>Наличие</th></tr>
+  {% for v in variants %}
+  <tr>
+    <td>{{ v.label }}</td>
+    <td>{{ v.price|intcomma }} ₽ {% if v.old_price %}<s>{{ v.old_price|intcomma }} ₽</s>{% endif %}</td>
+    <td>{{ v.price_per_100 }} ₽</td>
+    <td>{{ v.get_availability_display }}</td>
+  </tr>
+  {% endfor %}
+</table>
+<ul class="facts">
+  {% if product.origin %}<li>Происхождение сырья: {{ product.origin }}</li>{% endif %}
+  {% if product.suitable_for_frying %}<li>Подходит для лёгкой обжарки</li>{% endif %}
+</ul>
+{% if product.description %}<div class="text">{{ product.description|linebreaks }}</div>{% endif %}
+<form method="post" action="{% url 'compare_toggle' product.pk %}">{% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.path }}">
+  <button>{% if in_compare %}Убрать из сравнения{% else %}Сравнить{% endif %}</button>
+</form>
+{% if bundles %}<h2>Входит в наборы</h2><div class="grid">{% for b in bundles %}{% include "shop/_bundle_card.html" %}{% endfor %}</div>{% endif %}
+{% if related %}<h2>Похожие товары</h2><div class="grid">{% for p in related %}{% include "shop/_card.html" %}{% endfor %}</div>{% endif %}
+{% endblock %}
