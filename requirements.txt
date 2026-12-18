@@ -1,0 +1,7 @@
+Django>=5.1,<5.3
+django-import-export>=4.0
+gunicorn
+psycopg[binary]
+whitenoise
+pytest
+pytest-django
