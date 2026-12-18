@@ -10,15 +10,15 @@
 {% block head %}{% endblock %}
 </head>
 <body>
-<header class="top">
-  <a class="logo" href="{% url 'home' %}">Концентрат <b>природы</b></a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="{% url 'home' %}"><svg viewBox="0 0 32 32"><path d="M16 2C10 11 6 16 6 21a10 10 0 0 0 20 0c0-5-4-10-10-19z" fill="#e0a526"/><path d="M16 12c-3 5-4 8-4 10a4 4 0 0 0 8 0c0-2-1-5-4-10z" fill="#1f4d2b"/></svg><div>Концентрат<span>природы</span></div></a>
   <nav>
     <a href="{% url 'catalog' %}">Каталог</a>
     <a href="{% url 'bundles' %}">Наборы</a>
     <a href="{% url 'compare' %}">Сравнение{% if request.session.compare %} ({{ request.session.compare|length }}){% endif %}</a>
   </nav>
   <form action="{% url 'search' %}" class="search"><input name="q" placeholder="Поиск по каталогу" value="{{ q|default:'' }}"><button>Найти</button></form>
-</header>
-<main>{% block content %}{% endblock %}</main>
-<footer>© Концентрат природы · Краснодар</footer>
+</div></header>
+{% block hero %}{% endblock %}<main class="wrap">{% block content %}{% endblock %}</main>
+<footer><div class="wrap">© Концентрат природы · Краснодар · Сыродавленные масла, гхи, каши, клетчатка, семена</div></footer>
 </body></html>

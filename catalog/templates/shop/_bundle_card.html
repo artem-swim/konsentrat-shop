@@ -1,5 +1,10 @@
 {% load humanize %}
-<article class="card">
-  <a href="{% url 'bundle' b.slug %}"><h3>{{ b.name }}</h3></a>
-  <p class="price">{{ b.price|intcomma }} ₽ {% if b.old_price %}<s>{{ b.old_price|intcomma }} ₽</s> <span class="badge">−{{ b.discount_percent }}%</span>{% endif %}</p>
+<article class="card cat-nabory">
+  <a href="{% url 'bundle' b.slug %}">
+    <div class="pic">{% include "shop/_bottle.html" %}</div>
+    <div class="body">
+      <h3>{{ b.name }}</h3>
+      <div class="price">{{ b.price|intcomma }} ₽ {% if b.old_price %}<s>{{ b.old_price|intcomma }} ₽</s> <span class="badge">−{{ b.discount_percent }}%</span>{% endif %}</div>
+    </div>
+  </a>
 </article>

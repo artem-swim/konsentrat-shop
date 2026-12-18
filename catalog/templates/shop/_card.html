@@ -1,5 +1,11 @@
 {% load humanize %}
-<article class="card">
-  <a href="{% url 'product' p.category.slug p.slug %}"><h3>{{ p.name }}{% if p.subtitle %} <small>{{ p.subtitle }}</small>{% endif %}</h3></a>
-  <p class="price">{% if p.min_price %}от {{ p.min_price|intcomma }} ₽{% else %}нет в наличии{% endif %}</p>
+<article class="card cat-{{ p.category.slug }}">
+  <a href="{% url 'product' p.category.slug p.slug %}">
+    <div class="pic">{% include "shop/_bottle.html" %}</div>
+    <div class="body">
+      <h3>{{ p.name }}{% if p.subtitle %}<small>{{ p.subtitle }}</small>{% endif %}</h3>
+      <div class="price">{% if p.min_price %}от {{ p.min_price|intcomma }} ₽{% else %}нет в наличии{% endif %}</div>
+      <div class="sizes">{% for v in p.variants.all|slice:":5" %}<i>{{ v.label }}</i>{% endfor %}</div>
+    </div>
+  </a>
 </article>

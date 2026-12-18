@@ -7,6 +7,9 @@
 {% endblock %}
 {% block content %}
 <nav class="crumbs"><a href="{% url 'catalog' %}">Каталог</a> / <a href="{% url 'category' product.category.slug %}">{{ product.category.name }}</a></nav>
+<div class="pd cat-{{ product.category.slug }}">
+<div class="pic">{% include "shop/_bottle.html" %}</div>
+<div>
 <h1>{{ product.h1|default:product.name }}{% if product.subtitle %} <small>{{ product.subtitle }}</small>{% endif %}</h1>
 <table class="variants">
   <tr><th>Объём</th><th>Цена</th><th>За 100 {{ product.get_unit_display }}</th><th>Наличие</th></tr>
@@ -14,7 +17,7 @@
   <tr>
     <td>{{ v.label }}</td>
     <td>{{ v.price|intcomma }} ₽ {% if v.old_price %}<s>{{ v.old_price|intcomma }} ₽</s>{% endif %}</td>
-    <td>{{ v.price_per_100 }} ₽</td>
+    <td>{{ v.price_per_100|floatformat:"-1" }} ₽</td>
     <td>{{ v.get_availability_display }}</td>
   </tr>
   {% endfor %}
@@ -28,6 +31,7 @@
   <input type="hidden" name="next" value="{{ request.path }}">
   <button>{% if in_compare %}Убрать из сравнения{% else %}Сравнить{% endif %}</button>
 </form>
+</div></div>
 {% if bundles %}<h2>Входит в наборы</h2><div class="grid">{% for b in bundles %}{% include "shop/_bundle_card.html" %}{% endfor %}</div>{% endif %}
 {% if related %}<h2>Похожие товары</h2><div class="grid">{% for p in related %}{% include "shop/_card.html" %}{% endfor %}</div>{% endif %}
 {% endblock %}

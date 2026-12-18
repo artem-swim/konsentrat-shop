@@ -1,11 +1,17 @@
 {% extends "shop/base.html" %}
+{% block hero %}
+<section class="hero"><div class="wrap">
+  <h1>Сыродавленные масла холодного отжима</h1>
+  <p>Собственное производство, отжим под заказ. Доставка по России, самовывоз в Краснодаре.</p>
+  <a class="btn" href="{% url 'category' 'masla' %}">Выбрать масло</a><a class="btn ghost" href="{% url 'bundles' %}">Наборы со скидкой</a>
+  <ul><li>Холодный отжим</li><li>Свежесть под заказ</li><li>Стеклянная тара</li><li>Доставка СДЭК по России</li></ul>
+</div></section>
+{% endblock %}
 {% block content %}
-<h1>Сыродавленные масла холодного отжима</h1>
-<p class="lead">Собственное производство, отжим под заказ. Доставка по России через СДЭК, самовывоз в Краснодаре.</p>
 <h2>Категории</h2>
-<ul class="chips">{% for c in categories %}<li><a href="{% url 'category' c.slug %}">{{ c.name }}</a></li>{% endfor %}</ul>
-<h2>Популярные масла</h2>
+<div class="tiles">{% for c in categories %}<a class="tile" href="{% url 'category' c.slug %}">{{ c.name }}</a>{% endfor %}<a class="tile" href="{% url 'bundles' %}">Наборы</a></div>
+<h2>Масла</h2>
 <div class="grid">{% for p in products %}{% include "shop/_card.html" %}{% endfor %}</div>
-<h2>Наборы</h2>
+<h2>Наборы со скидкой</h2>
 <div class="grid">{% for b in bundles %}{% include "shop/_bundle_card.html" %}{% endfor %}</div>
 {% endblock %}
